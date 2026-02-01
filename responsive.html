@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Responsive Page</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:#0b1020;
+  color:#ffffff;
+  scroll-behavior:smooth;
+}
+
+/* ===== NAVBAR ===== */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  padding:18px 60px;
+  transition:0.4s ease;
+}
+
+header.scrolled{
+  background:rgba(20,25,45,0.85);
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 30px rgba(0,0,0,0.6);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:1px;
+  color:#ff8a00; /* fallback */
+  background:linear-gradient(90deg,#ff8a00,#e52e71);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+}
+
+.nav-links li{
+  margin-left:30px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#ffffff;
+  padding:8px 16px;
+  border-radius:30px;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  background:linear-gradient(90deg,#ff8a00,#e52e71);
+  color:#000;
+}
+
+/* MENU ICON */
+.menu-btn{
+  display:none;
+  font-size:30px;
+  cursor:pointer;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+  background:linear-gradient(135deg,#0b1020,#111827);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:0 20px;
+}
+
+.hero h1{
+  font-size:52px;
+  margin-bottom:15px;
+  color:#ff8a00; /* fallback */
+  background:linear-gradient(90deg,#ff8a00,#e52e71);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  font-size:18px;
+  color:#d1d5db;
+  max-width:650px;
+}
+
+/* ===== SECTIONS ===== */
+section{
+  padding:100px 60px;
+}
+
+.card{
+  background:rgba(255,255,255,0.06);
+  border-radius:20px;
+  padding:40px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+section h2{
+  font-size:34px;
+  margin-bottom:15px;
+  color:#ff8a00; /* fallback */
+  background:linear-gradient(90deg,#ff8a00,#e52e71);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+section p{
+  line-height:1.7;
+  color:#d1d5db;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  header{
+    padding:15px 25px;
+  }
+
+  .menu-btn{
+    display:block;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    flex-direction:column;
+    background:#0b1020;
+    display:none;
+  }
+
+  .nav-links.active{
+    display:flex;
+  }
+
+  .nav-links li{
+    margin:15px 0;
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:36px;
+  }
+
+  section{
+    padding:80px 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header id="navbar">
+  <nav>
+    <div class="logo">SkillCraft</div>
+    <div class="menu-btn" id="menuBtn">☰</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <h1>Modern Responsive Design</h1>
+    <p>Clean UI, responsive layout, and smooth navigation experience.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="card">
+    <h2>About</h2>
+    <p>This page demonstrates a modern responsive layout using HTML, CSS, and JavaScript.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="card">
+    <h2>Services</h2>
+    <p>Web Development, UI Design, Frontend Projects, Responsive Websites.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="card">
+    <h2>Contact</h2>
+    <p>Email: contact@skillcraft.com</p>
+  </div>
+</section>
+
+<script>
+const navbar = document.getElementById("navbar");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+window.addEventListener("scroll",()=>{
+  navbar.classList.toggle("scrolled",window.scrollY>50);
+});
+
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("active");
+});
+</script>
+
+</body>
+</html>
